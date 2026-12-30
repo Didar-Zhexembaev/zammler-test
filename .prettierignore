@@ -1,0 +1,8 @@
+dist
+package-lock.json
+presentation
+supabase
+public
+.claude
+src/components/ui
+*.md

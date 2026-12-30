@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QalaJet: презентация / таныстырылым</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/reset.css">
+<link rel="stylesheet" href="lib/reveal.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="langs" role="group" aria-label="Тіл / Язык"><button type="button" data-set="kk" lang="kk-KZ">Қаз</button><button type="button" data-set="ru" lang="ru-RU">Рус</button></div>
+<div class="reveal"><div class="slides">
+<section class="title">
+<div class="split"><div><img class="logo" src="icon.svg" alt=""><h1>QalaJet</h1>
+<p class="lead"><span lang="ru">Сервис адресной доставки по городу: от заявки до вручения получателю</span><span lang="kk">Қала ішінде мекенжайға жеткізу сервисі: өтінімнен алушыға тапсыруға дейін</span></p>
+<p class="muted"><span lang="ru">Тестовое задание, задача 1 (TMS)</span><span lang="kk">Тест тапсырмасы, 1-міндет (TMS)</span></p></div>
+<img lang="ru" class="phone" src="img/track-ru.png" alt="Страница отслеживания"><img lang="kk" class="phone" src="img/track-kk.png" alt="Бақылау беті"></div>
+</section>
+<section class="">
+<h2><span lang="ru">Один заказ, четыре участника</span><span lang="kk">Бір тапсырыс, төрт қатысушы</span></h2>
+<table><tbody>
+<tr><th><span lang="ru">Клиент</span><span lang="kk">Клиент</span></th><td><span lang="ru">Создаёт заявку, видит её статус, отправляет ссылку получателю</span><span lang="kk">Өтінім жасайды, мәртебесін көреді, алушыға сілтеме жібереді</span></td></tr>
+<tr><th><span lang="ru">Диспетчер</span><span lang="kk">Диспетчер</span></th><td><span lang="ru">Назначает курьера и время, решает судьбу невручённых заказов, смотрит отчёт</span><span lang="kk">Курьер мен уақытты тағайындайды, тапсырылмаған тапсырыстар бойынша шешім қабылдайды, есепті көреді</span></td></tr>
+<tr><th><span lang="ru">Курьер</span><span lang="kk">Курьер</span></th><td><span lang="ru">Работает с телефона: свои доставки, звонок, карта, вручение по коду</span><span lang="kk">Телефонмен жұмыс істейді: өз жеткізулері, қоңырау, карта, кодпен тапсыру</span></td></tr>
+<tr><th><span lang="ru">Получатель</span><span lang="kk">Алушы</span></th><td><span lang="ru">Без регистрации открывает ссылку: статус, контакт курьера и код</span><span lang="kk">Тіркелусіз сілтемені ашады: мәртебе, курьердің байланысы және код</span></td></tr>
+</tbody></table>
+</section>
+<section class="">
+<h2><span lang="ru">Базовый сценарий: четыре шага</span><span lang="kk">Негізгі сценарий: төрт қадам</span></h2>
+<ol class="flow">
+<li><span class="b new"><span lang="ru">Новая</span><span lang="kk">Жаңа</span></span><p><span lang="ru">Клиент создал заявку</span><span lang="kk">Клиент өтінім жасады</span></p></li>
+<li><span class="b assigned"><span lang="ru">Назначена</span><span lang="kk">Тағайындалды</span></span><p><span lang="ru">Диспетчер выбрал курьера</span><span lang="kk">Диспетчер курьерді таңдады</span></p></li>
+<li><span class="b in_transit"><span lang="ru">В пути</span><span lang="kk">Жолда</span></span><p><span lang="ru">Курьер забрал груз</span><span lang="kk">Курьер жүкті алды</span></p></li>
+<li><span class="b delivered"><span lang="ru">Вручена</span><span lang="kk">Тапсырылды</span></span><p><span lang="ru">Получатель назвал код</span><span lang="kk">Алушы кодты айтты</span></p></li>
+</ol>
+<div class="branch"><p><span class="b failed"><span lang="ru">Не вручена</span><span lang="kk">Тапсырылмады</span></span> <span lang="ru">Диспетчер назначает новую попытку или возвращает груз отправителю</span><span lang="kk">Диспетчер қайта жеткізуді тағайындайды немесе жүкті жөнелтушіге қайтарады</span></p>
+<p><span class="b cancelled"><span lang="ru">Отменена</span><span lang="kk">Бас тартылды</span></span> <span lang="ru">Клиент может отменить новую заявку, диспетчер ещё и назначенную</span><span lang="kk">Клиент жаңа өтінімнен, ал диспетчер тағайындалған өтінімнен де бас тарта алады</span></p></div>
+</section>
+<section class="">
+<h2><span lang="ru">1. Клиент создаёт заявку на одном экране</span><span lang="kk">1. Клиент өтінімді бір экранда жасайды</span></h2>
+<img lang="ru" class="shot" src="img/new-ru.png" alt="Форма новой заявки"><img lang="kk" class="shot" src="img/new-kk.png" alt="Жаңа өтінім формасы">
+</section>
+<section class="">
+<h2><span lang="ru">2. Диспетчер видит, что ждёт решения</span><span lang="kk">2. Диспетчер не шешім күтіп тұрғанын көреді</span></h2>
+<img lang="ru" class="shot" src="img/dispatcher-ru.png" alt="Список заявок диспетчера"><img lang="kk" class="shot" src="img/dispatcher-kk.png" alt="Диспетчердің өтінімдер тізімі">
+</section>
+<section class="">
+<h2><span lang="ru">И назначает курьера с учётом его загрузки</span><span lang="kk">Курьерді жүктемесіне қарай тағайындайды</span></h2>
+<img lang="ru" class="shot" src="img/assign-ru.png" alt="Назначение курьера"><img lang="kk" class="shot" src="img/assign-kk.png" alt="Курьер тағайындау">
+</section>
+<section class="">
+<h2><span lang="ru">3. Курьер ведёт доставку с телефона</span><span lang="kk">3. Курьер жеткізуді телефоннан жүргізеді</span></h2>
+<div class="phones">
+<figure><img lang="ru" class="phone" src="img/courier-ru.png" alt="Список доставок"><img lang="kk" class="phone" src="img/courier-kk.png" alt="Жеткізулер тізімі"><figcaption><span lang="ru">Доставки по порядку времени</span><span lang="kk">Жеткізулер уақыт ретімен</span></figcaption></figure>
+<figure><img lang="ru" class="phone" src="img/deliver-ru.png" alt="Ввод кода"><img lang="kk" class="phone" src="img/deliver-kk.png" alt="Код енгізу"><figcaption><span lang="ru">Вручение по коду</span><span lang="kk">Кодпен тапсыру</span></figcaption></figure>
+<figure><img lang="ru" class="phone" src="img/fail-ru.png" alt="Причина невручения"><img lang="kk" class="phone" src="img/fail-kk.png" alt="Тапсырылмау себебі"><figcaption><span lang="ru">Причина, если не вышло</span><span lang="kk">Тапсыра алмаса, себебі</span></figcaption></figure>
+</div>
+</section>
+<section class="">
+<div class="split"><div><h2><span lang="ru">4. Код подтверждает, что груз отдали получателю</span><span lang="kk">4. Код жүктің алушыға берілгенін растайды</span></h2>
+<ul><li><span lang="ru">Получатель видит код по своей ссылке</span><span lang="kk">Алушы кодты өз сілтемесінен көреді</span></li><li><span lang="ru">Курьер кода не видит: база не отдаёт его</span><span lang="kk">Курьер кодты көрмейді: дерекқор оны бермейді</span></li><li><span lang="ru">После пяти ошибок ввод закрывается</span><span lang="kk">Бес қатеден кейін енгізу жабылады</span></li></ul></div>
+<img lang="ru" class="phone" src="img/track-ru.png" alt="Страница получателя"><img lang="kk" class="phone" src="img/track-kk.png" alt="Алушының беті"></div>
+</section>
+<section class="">
+<h2><span lang="ru">Отчёт показывает, где теряются доставки</span><span lang="kk">Есеп сәтсіз жеткізулердің себебін көрсетеді</span></h2>
+<img lang="ru" class="shot" src="img/report-ru.png" alt="Отчёт диспетчера"><img lang="kk" class="shot" src="img/report-kk.png" alt="Диспетчер есебі">
+</section>
+<section class="">
+<h2><span lang="ru">Ошибку видно сразу и рядом с полем</span><span lang="kk">Қате бірден, өрістің жанында көрінеді</span></h2>
+<img lang="ru" class="shot" src="img/validation-ru.png" alt="Проверка полей новой заявки"><img lang="kk" class="shot" src="img/validation-kk.png" alt="Жаңа өтінім өрістерін тексеру">
+</section>
+<section class="">
+<h2><span lang="ru">Правила работают в базе, а не в браузере</span><span lang="kk">Ережелер браузерде емес, дерекқорда орындалады</span></h2>
+<div class="two"><div><h3><span lang="ru">Технологии</span><span lang="kk">Технологиялар</span></h3>
+<ul><li><span lang="ru">Vue 3, TypeScript и shadcn-vue, своего сервера нет</span><span lang="kk">Vue 3, TypeScript және shadcn-vue, жеке сервер жоқ</span></li><li><span lang="ru">Supabase: вход, PostgreSQL, API</span><span lang="kk">Supabase: кіру, PostgreSQL, API</span></li><li><span lang="ru">Русский и казахский интерфейс</span><span lang="kk">Интерфейс орыс және қазақ тілдерінде</span></li></ul></div>
+<div><h3><span lang="ru">Защита данных</span><span lang="kk">Деректерді қорғау</span></h3>
+<ul><li><span lang="ru">Каждая роль читает только свои заявки (RLS)</span><span lang="kk">Әр рөл тек өз өтінімдерін оқиды (RLS)</span></li><li><span lang="ru">Статус меняют только функции базы с проверкой роли</span><span lang="kk">Мәртебені рөлді тексеретін дерекқор функциялары ғана өзгертеді</span></li><li><span lang="ru">При регистрации роль всегда «клиент»</span><span lang="kk">Тіркелгенде рөл әрқашан «клиент»</span></li></ul></div></div>
+</section>
+<section class="">
+<h2><span lang="ru">Что проверено, а что нет</span><span lang="kk">Не тексерілді, не тексерілмеді</span></h2>
+<div class="two"><div><h3><span lang="ru">Проверено автоматически</span><span lang="kk">Автоматты түрде тексерілді</span></h3>
+<ul><li><span lang="ru">Правила и доступы на настоящем Supabase в Podman</span><span lang="kk">Ережелер мен рұқсаттар Podman-дағы нағыз Supabase-те</span></li><li><span lang="ru">Весь сценарий в Chrome на двух языках</span><span lang="kk">Бүкіл сценарий Chrome-да екі тілде</span></li><li><span lang="ru">Подтверждение почты по ссылке из письма</span><span lang="kk">Хаттағы сілтеме арқылы поштаны растау</span></li></ul></div>
+<div><h3><span lang="ru">Ещё не проверено</span><span lang="kk">Әлі тексерілмеді</span></h3>
+<ul><li><span lang="ru">Облачный проект Supabase: проверяли на локальном</span><span lang="kk">Supabase бұлттық жобасы: тек жергілікті нұсқада тексерілді</span></li><li><span lang="ru">Нагрузка: сотни заказов и курьеров одновременно</span><span lang="kk">Жүктеме: бір мезгілде жүздеген тапсырыс пен курьер</span></li><li><span lang="ru">Работа курьера на реальном телефоне</span><span lang="kk">Курьердің нақты телефондағы жұмысы</span></li></ul></div></div>
+</section>
+<section class="">
+<h2><span lang="ru">Что не вошло и что делать дальше</span><span lang="kk">Не кірмеді және әрі қарай не істеу керек</span></h2>
+<ol class="next">
+<li><span lang="ru"><b>SMS или WhatsApp получателю.</b> Сейчас ссылку отправляет клиент</span><span lang="kk"><b>Алушыға SMS немесе WhatsApp.</b> Қазір сілтемені клиент жібереді</span></li>
+<li><span lang="ru"><b>Маршрут на день и карта.</b> Сейчас порядок задаёт время доставки</span><span lang="kk"><b>Күндік маршрут пен карта.</b> Қазір ретті жеткізу уақыты анықтайды</span></li>
+<li><span lang="ru"><b>Тарифы и оплата при получении.</b> Нужны правила от бизнеса</span><span lang="kk"><b>Тарифтер және алған кезде төлеу.</b> Бизнес ережелері керек</span></li>
+<li><span lang="ru"><b>Фото и подпись при вручении.</b> Сейчас подтверждением служит код</span><span lang="kk"><b>Тапсыру кезіндегі фото мен қол.</b> Қазір растау үшін код қолданылады</span></li>
+<li><span lang="ru"><b>Работа без интернета.</b> Курьеру пока нужна связь</span><span lang="kk"><b>Интернетсіз жұмыс.</b> Әзірге курьерге байланыс қажет</span></li>
+</ol>
+</section>
+<section class="">
+<h2><span lang="ru">Как посмотреть самому</span><span lang="kk">Өзіңіз қалай көре аласыз</span></h2>
+<div class="two"><div><h3><span lang="ru">Запуск с тестовыми данными</span><span lang="kk">Тест деректерімен іске қосу</span></h3>
+<pre>npm ci
+npm run demo</pre>
+<p><span lang="ru">Откройте http://localhost:5173. Проект Supabase для этого не нужен.</span><span lang="kk">http://localhost:5173 мекенжайын ашыңыз. Бұл үшін Supabase жобасы қажет емес.</span></p>
+<p><span lang="ru">Подключение своего Supabase описано в README.md</span><span lang="kk">Өз Supabase жобаңызды қосу README.kk.md файлында сипатталған</span></p></div>
+<div><h3><span lang="ru">Учётные записи</span><span lang="kk">Есептік жазбалар</span></h3>
+<table class="acc"><tbody><tr><th><span lang="ru">Клиент</span><span lang="kk">Клиент</span></th><td>client1@example.com</td></tr><tr><th><span lang="ru">Диспетчер</span><span lang="kk">Диспетчер</span></th><td>dispatcher@example.com</td></tr><tr><th><span lang="ru">Курьер</span><span lang="kk">Курьер</span></th><td>courier1@example.com</td></tr></tbody></table>
+<p><span lang="ru">Пароль для всех</span><span lang="kk">Барлығына ортақ құпиясөз</span>: <code>Demo2026!</code></p></div></div>
+</section>
+</div></div>
+<script src="lib/reveal.js"></script>
+<script>
+  const buttons = document.querySelectorAll('[data-set]')
+  function setLang(lang) {
+    document.documentElement.lang = lang
+    buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === lang))
+  }
+  // index.html?lang=kk opens the Kazakh version
+  setLang(new URLSearchParams(location.search).get('lang') === 'kk' ? 'kk' : 'ru')
+  buttons.forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.set); b.blur() }))
+  Reveal.initialize({ width: 1280, height: 720, margin: 0.03, center: false, hash: true, slideNumber: 'c/t', transition: 'none' })
+</script>
+</body>
+</html>
