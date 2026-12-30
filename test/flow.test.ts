@@ -49,8 +49,8 @@ const secret = async (id: string) => (await ok(client1.from('order_secrets').sel
 const status = async (id: string) => (await ok(dispatcher.from('orders').select('*').eq('id', id)))[0].status
 
 before(async () => {
-  // With SUPABASE_URL the same tests run against a real stack: see README, "Tests".
-  const { SUPABASE_URL: url, SUPABASE_KEY: key } = process.env
+  // TEST_SUPABASE_URL runs the same tests on a real stack and changes its data, so the usual SUPABASE_URL is ignored.
+  const { TEST_SUPABASE_URL: url, TEST_SUPABASE_KEY: key } = process.env
   local = url ? { url, key: key ?? '', stop() {} } : { key: 'key', ...(await startLocalSupabase()) }
   anon = connect()
   client1 = await login('client1')

@@ -84,7 +84,7 @@ Authentication → Sign In / Providers → Email → Confirm email. Қосулы
 Дәл сол тексерулерді іске қосылған жергілікті Supabase-те орындау (деректерді өзгертеді, кейін `db reset` орындаңыз):
 
 ```
-SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_KEY=кілт node --test test/flow.test.ts
+TEST_SUPABASE_URL=http://127.0.0.1:54321 TEST_SUPABASE_KEY=кілт node --test test/flow.test.ts
 ```
 
-PowerShell-де алдымен `$env:SUPABASE_URL` және `$env:SUPABASE_KEY` мәндерін беріп, содан кейін `node --test test/flow.test.ts` орындаңыз.
+PowerShell-де алдымен `$env:TEST_SUPABASE_URL` және `$env:TEST_SUPABASE_KEY` мәндерін беріп, содан кейін `node --test test/flow.test.ts` орындаңыз.

@@ -84,7 +84,7 @@ Authentication → Sign In / Providers → Email → Confirm email. Если о�
 Те же проверки на запущенном локальном Supabase (меняют данные, после них выполните `db reset`):
 
 ```
-SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_KEY=ключ node --test test/flow.test.ts
+TEST_SUPABASE_URL=http://127.0.0.1:54321 TEST_SUPABASE_KEY=ключ node --test test/flow.test.ts
 ```
 
-В PowerShell сначала задайте `$env:SUPABASE_URL` и `$env:SUPABASE_KEY`, затем запустите `node --test test/flow.test.ts`.
+В PowerShell сначала задайте `$env:TEST_SUPABASE_URL` и `$env:TEST_SUPABASE_KEY`, затем запустите `node --test test/flow.test.ts`.
