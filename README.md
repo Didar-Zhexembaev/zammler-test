@@ -53,6 +53,14 @@ Authentication → Sign In / Providers → Email → Confirm email. Если о�
 `npm run build` собирает папку `dist`. Её можно выложить на любой статический хостинг, настройка переадресаций не нужна.
 Переменные из `.env` подставляются во время сборки.
 
+### GitHub Pages
+
+Каждый push в `main` проверяет код и публикует сервис: https://didar-zhexembaev.github.io/zammler-test/, презентация в папке `presentation/`. Один раз настройте:
+
+1. GitHub: Settings → Pages → Source → GitHub Actions.
+2. GitHub: Settings → Secrets and variables → Actions, секреты `SUPABASE_URL` и `SUPABASE_ANON_KEY` (публичный ключ).
+3. Supabase: Authentication → URL Configuration → Site URL, адрес сервиса. Иначе ссылка из письма откроет не тот сайт.
+
 ## Учётные записи
 
 Пароль у всех: `Demo2026!`
