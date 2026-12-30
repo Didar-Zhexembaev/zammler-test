@@ -55,7 +55,7 @@ Authentication → Sign In / Providers → Email → Confirm email. Если о�
 
 ### GitHub Pages
 
-Каждый push в `main` проверяет код и публикует сервис: https://didar-zhexembaev.github.io/zammler-test/, презентация в папке `presentation/`. Один раз настройте:
+Каждый push в `main` проверяет код и публикует сервис: https://didar-zhexembaev.github.io/zammler-test/, презентация в папке `presentation/` [презентация](https://didar-zhexembaev.github.io/zammler-test/presentation/index.html). Один раз настройте:
 
 1. GitHub: Settings → Pages → Source → GitHub Actions.
 2. GitHub: Settings → Environments → github-pages → Environment secrets, секреты `SUPABASE_URL` и `SUPABASE_ANON_KEY` (публичный ключ).
