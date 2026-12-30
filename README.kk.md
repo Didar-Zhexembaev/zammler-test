@@ -58,7 +58,7 @@ Authentication → Sign In / Providers → Email → Confirm email. Қосулы
 `main` тармағына әр push кодты тексеріп, сервисті жариялайды: https://didar-zhexembaev.github.io/zammler-test/, таныстырылым `presentation/` қалтасында. Бір рет баптаңыз:
 
 1. GitHub: Settings → Pages → Source → GitHub Actions.
-2. GitHub: Settings → Secrets and variables → Actions, `SUPABASE_URL` және `SUPABASE_ANON_KEY` құпиялары (ашық кілт).
+2. GitHub: Settings → Environments → github-pages → Environment secrets, `SUPABASE_URL` және `SUPABASE_ANON_KEY` құпиялары (ашық кілт).
 3. Supabase: Authentication → URL Configuration → Site URL, сервистің мекенжайы. Әйтпесе хаттағы сілтеме басқа сайтты ашады.
 
 ## Есептік жазбалар

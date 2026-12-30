@@ -1,5 +1,6 @@
 # Checks every push and pull request. A push to main also publishes the site to GitHub Pages.
-# Once per repository: Settings > Pages > Source: GitHub Actions, and the two secrets used in "Build".
+# Once per repository: Settings > Pages > Source: GitHub Actions,
+# and the secrets SUPABASE_URL and SUPABASE_ANON_KEY in the github-pages environment.
 name: Node.js CI
 
 on:
@@ -12,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -22,42 +23,46 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run check
-      - name: Require Supabase settings
-        if: github.event_name == 'push'
-        env:
-          URL: ${{ secrets.SUPABASE_URL }}
-          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-        run: |
-          if [ -z "$URL" ] || [ -z "$KEY" ]; then
-            echo "::error::Add the repository secrets SUPABASE_URL and SUPABASE_ANON_KEY"
-            exit 1
-          fi
-          # Everything in the build is public, so a secret key must never get there.
-          case "$KEY" in sb_secret_*) echo "::error::SUPABASE_ANON_KEY holds a secret key, use the publishable one"; exit 1 ;; esac
-      - name: Build
-        run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      - name: Add the presentation
-        run: cp -r presentation dist/presentation
-      - uses: actions/upload-pages-artifact@v5
-        if: github.event_name == 'push'
-        with:
-          path: dist
+      - run: npm run build
 
   deploy:
     if: github.event_name == 'push'
-    needs: build
+    needs: check
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     concurrency:
       group: pages
+    # Only a job in this environment can read its secrets, so the published build is made here.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
     steps:
+      - name: Require Supabase settings
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Add SUPABASE_URL and SUPABASE_ANON_KEY to the github-pages environment secrets"
+            exit 1
+          fi
+          # Everything in the build is public, so a secret key must never get there.
+          case "$VITE_SUPABASE_PUBLISHABLE_KEY" in
+            sb_secret_*) echo "::error::SUPABASE_ANON_KEY holds a secret key, use the publishable one"; exit 1 ;;
+          esac
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: cp -r presentation dist/presentation
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
